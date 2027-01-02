@@ -15,3 +15,6 @@ export const verifyPassword = async (
 ): Promise<boolean> => {
   return argon2.verify(passwordHash, password);
 };
+
+export const DUMMY_PASSWORD_HASH =
+  "$argon2id$v=19$m=19456,t=2,p=1$291Fpk4KoNvGIpSrkMeyHw$oc2KVI0dXx4lU19Yr0Xf99cfY/d1Ae5S17k6mOBPE10";

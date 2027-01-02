@@ -15,8 +15,15 @@ if (!databaseUrl) {
   throw new Error("DATABASE_URL is required");
 }
 
+const jwtAccessSecret = process.env.JWT_ACCESS_SECRET;
+
+if (!jwtAccessSecret || !/^[a-fA-F0-9]{64}$/.test(jwtAccessSecret)) {
+  throw new Error("JWT_ACCESS_SECRET must be a 64-character hex string");
+}
+
 export const env = {
   PORT: port,
   NODE_ENV: process.env.NODE_ENV ?? "development",
   DATABASE_URL: databaseUrl,
+  JWT_ACCESS_SECRET: jwtAccessSecret,
 };
